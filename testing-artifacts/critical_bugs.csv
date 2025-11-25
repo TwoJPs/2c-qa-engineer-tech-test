@@ -1,0 +1,21 @@
+Bug ID,Level,Location,Severity,Type,Status,Description,Impact,Steps to Reproduce,Expected Behavior,Actual Behavior,Fix Recommendation
+BUG-001,UI,src/app/add-book/page.tsx (Line 28-29),HIGH,Data Loss / Inconsistency,Confirmed,"Rating field uses parseInt() instead of parseFloat(), truncating decimal values","Users cannot enter decimal ratings (e.g., 4.7 becomes 4), creates data inconsistency with existing books that have decimal ratings","1. Navigate to Add Book page
+2. Enter rating as 4.7
+3. Submit form
+4. Check saved book rating",Rating should be saved as 4.7,Rating is saved as 4,"Replace parseInt() with parseFloat() for rating field. Change code from: name === 'rating' ? parseInt(value) || 0 to: name === 'rating' ? parseFloat(value) || 0"
+BUG-002,API,src/app/api/books/route.ts,MEDIUM,API Validation Issue,Confirmed,No server-side validation for rating range (0-5),"API accepts invalid ratings via direct API calls (e.g., rating: 10 or -5), bypassing HTML5 UI validation. Data integrity risk from API abuse.","1. Use Postman/curl to send POST request to /api/books
+2. Include rating: 10 in request body
+3. API accepts and stores invalid rating",API should reject ratings outside 0-5 range with 400 error,API accepts any rating value,"Add server-side validation: if (body.rating && (body.rating < 0 || body.rating > 5)) { return NextResponse.json({ error: 'Rating must be between 0 and 5' }, { status: 400 }); }"
+BUG-003,API,src/app/api/books/route.ts,MEDIUM,API Validation Issue,Confirmed,No server-side validation for pages field (minimum 1),"API accepts invalid page counts via direct API calls (e.g., pages: 0 or -100), bypassing HTML5 UI validation. Data integrity risk.","1. Use Postman/curl to send POST request to /api/books
+2. Include pages: 0 or pages: -100 in request body
+3. API accepts and stores invalid page count",API should reject pages less than 1 with 400 error,API accepts any page value including 0 and negative numbers,"Add server-side validation: if (body.pages && body.pages < 1) { return NextResponse.json({ error: 'Pages must be at least 1' }, { status: 400 }); }"
+BUG-004,API,src/lib/books-data.ts (Line 70-75),LOW,Edge Case / Data Integrity,Confirmed,ID generation fails when booksData array is empty,"Math.max() on empty array returns -Infinity, causing invalid ID generation. Edge case that could occur if all books are deleted.","1. Clear all books from booksData array
+2. Attempt to add a new book
+3. ID becomes -Infinity",New book should get ID of 1 when array is empty,ID becomes -Infinity + 1 = -Infinity,"Add fallback for empty array: id: booksData.length > 0 ? Math.max(...booksData.map(b => b.id)) + 1 : 1"
+BUG-005,API,src/app/api/books/route.ts,LOW,Input Validation,Confirmed,No validation for required field data types,"API accepts non-string values for title/author, no validation for publishedYear range, no ISBN format validation","1. Send POST request with title: 123 (number instead of string)
+2. Send publishedYear: 9999 or 0
+3. API accepts invalid data types and values",API should validate data types and reasonable ranges for all fields,API accepts any data type and value without validation,"Add comprehensive validation: 1) Validate title/author are strings 2) Validate publishedYear is between 1000 and current year + 1 3) Add ISBN format validation if needed"
+BUG-006,UI,src/app/add-book/page.tsx,LOW,UX Issue,Confirmed,No confirmation dialog when clicking Cancel button,"Users lose all form data when clicking Cancel with no warning or confirmation prompt","1. Navigate to Add Book page
+2. Fill in multiple form fields
+3. Click Cancel button
+4. All data is lost immediately",Should show confirmation dialog: 'Are you sure? All unsaved data will be lost',Immediately navigates away losing all form data,"Add confirmation dialog before navigation: onClick={(e) => { if (formData.title || formData.author) { if (!confirm('Are you sure? All unsaved data will be lost')) { e.preventDefault(); } } }}"
