@@ -1,0 +1,48 @@
+Test Case ID,Test Case Title,Test Type,Priority,Preconditions,Test Steps,Expected Result,Test Data,Status
+TC-001,Verify book list displays on home page,Functional,High,Application is running at localhost:3000,"1. Open browser
+2. Navigate to http://localhost:3000
+3. Wait for page to load","Home page loads successfully and displays list of books with title, author, genre, year, pages, and rating for each book",Use existing 5 seed books,Not Executed
+TC-002,Verify book detail page for valid book ID,Functional,High,Home page is loaded with books,"1. Navigate to home page
+2. Click on any book card
+3. Verify book detail page loads","Book detail page displays with all information: title, author, genre, published year, ISBN, pages, rating, and description. Back to Library and Add Another Book buttons are visible",Click on book with ID 1,Not Executed
+TC-003,Verify 404 error for invalid book ID,Error Handling,High,Application is running,"1. Navigate to http://localhost:3000/book/999
+2. Observe the page","Error message displays indicating book not found. Back to Library button is visible and functional",Use non-existent book ID 999,Not Executed
+TC-004,Add new book with all valid fields,Functional,High,Navigate to add book form,"1. Click Add New Book button from home page
+2. Fill in all fields: Title='Test Book', Author='Test Author', Genre='Fiction', Year=2024, Pages=300, ISBN='978-1234567890', Rating=4.5, Description='Test description'
+3. Click Add Book button","Book is created successfully. Success message displays. User is redirected to the new book's detail page showing all entered information","Title: Test Book, Author: Test Author, Genre: Fiction, Year: 2024, Pages: 300, ISBN: 978-1234567890, Rating: 4.5",Not Executed
+TC-005,Add new book with only required fields,Functional,High,Navigate to add book form,"1. Navigate to /add-book
+2. Fill only Title='Minimal Book' and Author='Minimal Author'
+3. Leave all other fields empty or default
+4. Click Add Book button","Book is created successfully with default values for optional fields. Success message displays. Redirects to book detail page","Title: Minimal Book, Author: Minimal Author",Not Executed
+TC-006,Verify form validation for missing title,Validation,High,Navigate to add book form,"1. Navigate to /add-book
+2. Fill Author='Test Author' only
+3. Leave Title field empty
+4. Click Add Book button",Form validation prevents submission. Error message or browser validation indicates title is required,Author: Test Author only,Not Executed
+TC-007,Verify form validation for missing author,Validation,High,Navigate to add book form,"1. Navigate to /add-book
+2. Fill Title='Test Book' only
+3. Leave Author field empty
+4. Click Add Book button",Form validation prevents submission. Error message or browser validation indicates author is required,Title: Test Book only,Not Executed
+TC-008,Verify API GET /api/books returns all books,API,High,Application is running,"1. Send GET request to http://localhost:3000/api/books
+2. Verify response","Response status is 200. Response body contains array of book objects. Each book has id, title, author, genre, publishedYear, description, isbn, pages, rating",N/A,Not Executed
+TC-009,Verify API GET /api/books/[id] for valid ID,API,High,Books exist in system,"1. Send GET request to http://localhost:3000/api/books/1
+2. Verify response","Response status is 200. Response body contains single book object with all fields for book ID 1",Use book ID 1,Not Executed
+TC-010,Verify API GET /api/books/[id] for invalid ID,API,High,Application is running,"1. Send GET request to http://localhost:3000/api/books/999
+2. Verify response","Response status is 404. Response body contains error message 'Book not found'",Use book ID 999,Not Executed
+TC-011,Verify API POST /api/books with valid data,API,High,Application is running,"1. Send POST request to http://localhost:3000/api/books
+2. Include JSON body with title and author
+3. Verify response","Response status is 201. Response body contains newly created book object with auto-generated ID and all fields including defaults for optional fields","{""title"": ""API Test Book"", ""author"": ""API Author""}",Not Executed
+TC-012,Verify API POST /api/books without required fields,API,High,Application is running,"1. Send POST request to http://localhost:3000/api/books
+2. Send empty JSON body or missing title/author
+3. Verify response","Response status is 400. Response body contains error message 'Title and author are required'","{""genre"": ""Fiction""}",Not Executed
+TC-013,Verify error handling when API fails,Error Handling,Medium,Application is running,"1. Navigate to home page
+2. Simulate API failure (disconnect network or mock API error)
+3. Observe page behavior","Error message displays on the page. Try Again button is visible. User can click Try Again to retry fetching data",Simulate network failure,Not Executed
+TC-014,Verify responsive layout on mobile device,Responsive,Medium,Application is running,"1. Open browser with mobile viewport (375px width)
+2. Navigate to home page
+3. Check layout and navigation","Book cards stack vertically. All content is readable. Navigation buttons are accessible. Form fields are properly sized on add book page",Viewport: 375px x 667px,Not Executed
+TC-015,Verify navigation flow between pages,Functional,Medium,Application is running,"1. Start at home page
+2. Click on a book to view details
+3. Click Back to Library
+4. Click Add New Book
+5. Click Cancel
+6. Verify at each step","Navigation works correctly at each step. User can move between home, book detail, and add book pages. Back buttons return to previous page. URLs update correctly",N/A,Not Executed

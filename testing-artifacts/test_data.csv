@@ -1,0 +1,31 @@
+Test Scenario,Title,Author,Genre,Published Year,Pages,ISBN,Rating,Description,Expected Result
+Valid - All fields complete,The Silent Patient,Alex Michaelides,Thriller,2019,336,978-1250301697,4.5,A woman's act of violence against her husband and her refusal to speak sends shockwaves through London.,Success
+Valid - Only required fields,Atomic Habits,James Clear,,,,,,"",Success
+Valid - Fiction with description,Where the Crawdads Sing,Delia Owens,Fiction,2018,384,978-0735219090,4.7,A coming-of-age story set in the marshlands of North Carolina about an abandoned girl who raises herself.,Success
+Valid - Non-Fiction,Educated,Tara Westover,Non-Fiction,2018,334,978-0399590504,4.6,A memoir about a young woman who grows up in a survivalist family and eventually escapes to learn about the wider world through education.,Success
+Valid - Classic literature,The Catcher in the Rye,J.D. Salinger,Classic,1951,277,978-0316769174,3.8,The story of teenage rebellion and alienation told through the eyes of Holden Caulfield.,Success
+Valid - Science Fiction,Project Hail Mary,Andy Weir,Science Fiction,2021,476,978-0593135204,4.8,A lone astronaut must save the earth from disaster in this gripping tale of survival and scientific discovery.,Success
+Valid - Biography,Steve Jobs,Walter Isaacson,Biography,2011,656,978-1451648539,4.3,The exclusive biography of Steve Jobs based on more than forty interviews with Jobs conducted over two years.,Success
+Valid - Romance,The Notebook,Nicholas Sparks,Romance,1996,214,978-0446605236,4.1,An elderly man reads to a woman with Alzheimer's from a faded notebook telling the story of a couple separated by World War II.,Success
+Valid - Mystery,The Girl with the Dragon Tattoo,Stieg Larsson,Mystery,2005,465,978-0307454546,4.2,A journalist and a hacker investigate a forty-year-old disappearance in this Swedish crime thriller.,Success
+Valid - Fantasy,The Name of the Wind,Patrick Rothfuss,Fantasy,2007,662,978-0756404741,4.6,The tale of Kvothe from his childhood in a troupe of traveling players to his years as a notorious magician.,Success
+Valid - History,Sapiens,Yuval Noah Harari,History,2011,443,978-0062316097,4.4,A brief history of humankind exploring how Homo sapiens came to dominate the world.,Success
+Valid - Minimum pages,The Little Prince,Antoine de Saint-Exupéry,Fiction,1943,96,978-0156012195,4.5,A young prince visits various planets in space including Earth and addresses themes of loneliness and friendship.,Success
+Valid - Recent publication,Tomorrow and Tomorrow and Tomorrow,Gabrielle Zevin,Fiction,2022,416,978-0593321201,4.3,Two friends bond over their love of video games and build a gaming empire together.,Success
+Valid - High rating,The Book Thief,Markus Zusak,Fiction,2005,552,978-0375842207,4.9,Set during World War II in Germany this is the story of a young girl living with foster parents who steals books.,Success
+Valid - Decimal rating,Normal People,Sally Rooney,Romance,2018,266,978-1984822178,3.9,The story follows two Irish teenagers from school through university exploring their complex relationship.,Success
+Invalid - Missing title,,Stephen King,Horror,2020,400,978-1234567890,4.0,A horror story about mysterious events.,Fail - Title required
+Invalid - Missing author,The Mystery Book,,Mystery,2021,350,978-9876543210,3.5,An intriguing mystery that keeps readers guessing.,Fail - Author required
+Invalid - Both required fields missing,,,Fiction,2023,250,978-1111111111,4.0,A fictional story.,Fail - Title and Author required
+Invalid - Year too old,Ancient Text,Unknown Author,History,999,100,978-2222222222,3.0,Very old text.,Fail - Year below 1000
+Invalid - Year in future,Future Book,Future Author,Science Fiction,2026,300,978-3333333333,4.0,A book from the future.,Fail - Year beyond current+1
+Invalid - Negative pages,Bad Pages Book,Test Author,Fiction,2020,-50,978-4444444444,3.0,Invalid page count.,Fail - Pages cannot be negative
+Invalid - Rating above 5,Over Rated,Test Author,Fiction,2020,200,978-5555555555,6.0,Rating too high.,Fail - Rating must be 0-5
+Invalid - Rating below 0,Under Rated,Test Author,Fiction,2020,200,978-6666666666,-1.0,Rating too low.,Fail - Rating must be 0-5
+Boundary - Year 1000,Medieval Tales,Anonymous,History,1000,150,978-7777777777,3.5,Stories from medieval times.,Success
+Boundary - Current year,Latest Release,Modern Author,Fiction,2024,280,978-8888888888,4.2,Just published this year.,Success
+Boundary - Rating 0,Unrated Book,Some Author,Fiction,2020,200,978-9999999999,0,No rating yet.,Success
+Boundary - Rating 5,Perfect Book,Amazing Author,Fiction,2020,200,978-0000000000,5.0,Absolutely perfect.,Success
+Boundary - Pages 1,Tiny Book,Mini Author,Fiction,2020,1,978-1212121212,3.0,Smallest book ever.,Success
+Special - Empty optional fields,Required Only,Required Author,,,,,,"",Success
+Special - All defaults,Default Test,Default Author,,,0,,0,"",Success
