@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="Vitest Suite" tests="4" failures="0" errors="0" time="0.002308166">
+    <testsuite name="tests/unit/book-data.test.ts" timestamp="2025-12-07T19:07:29.107Z" hostname="Mayanks-MacBook-Air.local" tests="4" failures="0" errors="0" skipped="0" time="0.002308166">
+        <testcase classname="tests/unit/book-data.test.ts" name="Books Data Utilities &gt; getBooks should return all books" time="0.001165625">
+        </testcase>
+        <testcase classname="tests/unit/book-data.test.ts" name="Books Data Utilities &gt; getBookById should return the correct book" time="0.000234416">
+        </testcase>
+        <testcase classname="tests/unit/book-data.test.ts" name="Books Data Utilities &gt; getBookById should return undefined for non-existent id" time="0.000070625">
+        </testcase>
+        <testcase classname="tests/unit/book-data.test.ts" name="Books Data Utilities &gt; addBook should add a new book with a unique id" time="0.000289209">
+        </testcase>
+    </testsuite>
+</testsuites>

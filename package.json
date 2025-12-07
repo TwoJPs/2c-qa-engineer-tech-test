@@ -2,16 +2,21 @@
   "name": "qa-engineer-tech-test",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest",
-    "test:e2e": "playwright test"
+    "test:unit": "vitest",
+    "test:e2e": "playwright test tests/e2e",
+    "test:api": "playwright test tests/api",
+    "test:all": "npm run test:e2e && npm run test:api && npm run test:unit",
+    "report:allure": "allure generate allure-results --clean && allure open allure-report",
+    "report:unit": "open reports/junit.xml"
   },
   "dependencies": {
-    "next": "15.5.2",
+    "next": "^15.5.7",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
@@ -25,6 +30,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^5.0.2",
+    "@vitest/ui": "^3.2.4",
+    "allure-playwright": "^3.4.3",
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
     "jsdom": "^26.1.0",
