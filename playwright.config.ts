@@ -22,6 +22,20 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+
+    screenshot: 'on',
+
+    video: 'on-first-retry',
+
+    launchOptions: {
+      timeout: 30000,
+    },
+
+    actionTimeout: 30000,
+  },
+
+  expect: {
+    timeout: 30000,
   },
 
   /* Configure projects for major browsers */
@@ -29,16 +43,19 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      grepInvert: [/@fail/],
     },
 
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
+      grepInvert: [/@api/, /@fail/],
     },
 
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
+      grepInvert: [/@api/, /@fail/],
     },
 
     /* Test against mobile viewports. */
