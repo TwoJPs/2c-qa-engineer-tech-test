@@ -1,0 +1,15 @@
+{
+  "books": [
+    {
+      "id": 2,
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "genre": "Classic",
+      "publishedYear": 1960,
+      "description": "The story of young Scout Finch and her father Atticus in a racially divided Alabama town during the Great Depression.",
+      "isbn": "978-0446310789",
+      "pages": 281,
+      "rating": 4.3
+    }
+  ]
+}

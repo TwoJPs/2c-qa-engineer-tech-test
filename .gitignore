@@ -37,3 +37,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/tests/.vs
+/tests/Framework/obj
+/tests/Framework/TwoCircles.Framework.PlayWright/.vs/TwoCricles.Framework.Playwright
+/tests/Framework/TwoCircles.Framework.PlayWright/bin/Debug/net8.0
+/tests/Framework/TwoCircles.Framework.PlayWright/obj
+/tests/Framework/TwoCricles.Framework.Books/bin/Debug/net8.0
+/tests/Framework/TwoCricles.Framework.Books/obj
+/tests/Tests/bin/Debug/net8.0
+/tests/Tests/obj
+/package-lock.json
