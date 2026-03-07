@@ -1,4 +1,4 @@
-import type { Book } from '../models/book.model';
+import type { Book } from '../api/models/book.model';
 
 /**
  * Test fixture data representing the initial set of books returned by the API.
@@ -69,7 +69,7 @@ export const initialBooks: Book[] = [
 /**
  * Payload to create a new book via POST /api/books.
  */
-export const newBookPayload: Omit<Book, 'id'> = {
+export const newBookPayloadAPI: Omit<Book, 'id'> = {
   title: 'Test Book Title',
   author: 'Test Author',
   genre: 'Fiction',
@@ -87,3 +87,15 @@ export const requiredFieldsBookPayload: Pick<Book, 'title' | 'author'> = {
   title: 'Minimal Book',
   author: 'Required Only',
 };
+
+export const newBookDetailsUI = {
+  title: 'Test Book Title',
+  author: 'Test Author',
+  genre: 'Fiction',
+  publishedYear: 2024,
+  description: 'A test book used to validate POST /api/books behavior.',
+  isbn: '978-1234567890',
+  pages: 300,
+  rating: 4.5,
+};
+

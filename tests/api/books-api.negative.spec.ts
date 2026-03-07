@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { API_BOOKS, GET_BOOK_BY_ID } from './endpoints';
-import { BOOK_NOT_FOUND_RESPONSE, POST_MISSING_REQUIRED_RESPONSE } from './constants';
+import { BOOK_NOT_FOUND_RESPONSE, POST_MISSING_REQUIRED_RESPONSE } from '../constants';
 
 test.describe('Books API (negative cases)', () => {
   test('GET /api/books/[id] returns 404 for missing book', async ({ request }) => {

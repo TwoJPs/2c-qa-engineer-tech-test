@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Book } from './models/book.model';
-import { initialBooks, newBookPayload, requiredFieldsBookPayload } from './test-data/books';
+import { initialBooks, newBookPayloadAPI, requiredFieldsBookPayload } from '../test-data/books';
 import { API_BOOKS, GET_BOOK_BY_ID } from './endpoints';
-import { getNextBookId } from './utils';
+import { getNextBookId } from '../utils';
 import { Ajv } from 'ajv';
 import * as schema from '../api/schemas/book.schema.json';
 
@@ -61,12 +61,12 @@ test.describe.serial('Books API', () => {
   test('POST /api/books creates a new book with the next id', async ({ request }) => {
     const expectedId = await getNextBookId(request);
 
-    const postResp = await request.post(API_BOOKS, { data: newBookPayload });
+    const postResp = await request.post(API_BOOKS, { data: newBookPayloadAPI });
     expect(postResp.ok()).toBe(true);
 
     const created = (await postResp.json()) as Book;
     expect(created.id).toBe(expectedId);
-    expect(created).toEqual({ ...newBookPayload, id: expectedId });
+    expect(created).toEqual({ ...newBookPayloadAPI, id: expectedId });
 
     const getResp = await request.get(GET_BOOK_BY_ID(expectedId));
     expect(getResp.ok()).toBe(true);
