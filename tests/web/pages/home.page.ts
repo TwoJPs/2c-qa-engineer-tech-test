@@ -1,13 +1,13 @@
 import type { Page, Locator } from '@playwright/test';
+import { BasePage } from './base.page';
 
-export class HomePage {
-  readonly page: Page;
+export class HomePage extends BasePage {
   readonly heading: Locator;
   readonly addNewBookButton: Locator;
   readonly bookCards: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.heading = page.getByRole('heading', { name: 'Book Library' });
     this.addNewBookButton = page.getByRole('link', { name: 'Add New Book' });
     this.bookCards = page.locator('a:has(h2)');

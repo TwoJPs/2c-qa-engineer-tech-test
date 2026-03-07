@@ -19,7 +19,7 @@ test.describe('Home page UI', () => {
     await expect(home.heading).toBeVisible();
     await expect(home.addNewBookButton).toBeVisible();
 
-    // Ensure at least one book tile is rendered
+    // Ensure at least one book tile is present (based on fixture data).
     const bookCount = await home.getBookCount();
     expect(bookCount).toBeGreaterThan(0);
   });

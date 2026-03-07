@@ -11,10 +11,3 @@ export async function getNextBookId(request: APIRequestContext): Promise<number>
   return Math.max(...currentBooks.map((b) => b.id)) + 1;
 }
 
-/**
- * Generates a random alphanumeric string of the given length.
- */
-export function randomString(length = 10): string {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  return Array.from({ length }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
-}

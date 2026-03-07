@@ -1,7 +1,7 @@
 import type { Page, Locator } from '@playwright/test';
+import { BasePage } from './base.page';
 
-export class AddBookPage {
-  readonly page: Page;
+export class AddBookPage extends BasePage {
   readonly titleInput: Locator;
   readonly authorInput: Locator;
   readonly genreSelect: Locator;
@@ -15,7 +15,7 @@ export class AddBookPage {
   readonly backLink: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.titleInput = page.getByLabel('Title *');
     this.authorInput = page.getByLabel('Author *');
     this.genreSelect = page.getByLabel('Genre');

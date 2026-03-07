@@ -40,6 +40,6 @@ test.describe('Book Details page', () => {
 
     await page.waitForLoadState('domcontentloaded');
     await expect(page).toHaveURL('/add-book', { timeout: 5000 });
-    await expect(page.locator('h1, h2')).toContainText('Add New Book');
+    await expect(bookDetails.title).toContainText('Add New Book');
   });
 });
