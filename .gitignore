@@ -37,3 +37,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Playwright
+node_modules/
+/blob-report/
+/playwright/.auth/
+
+# Allure
+/allure-results/
+/allure-results-unit/
+/allure-report/
+/allure-report-unit/
