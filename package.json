@@ -11,25 +11,63 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "next": "15.5.2",
+    "next": "^15.5.12",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@playwright/test": "^1.55.0",
+    "@playwright/test": "^1.58.2",
     "@tailwindcss/postcss": "^4",
-    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
+    "@types/jest": "^30.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^5.0.2",
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
+    "jest-environment-jsdom": "^30.3.0",
     "jsdom": "^26.1.0",
     "tailwindcss": "^4",
-    "typescript": "^5",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3",
     "vitest": "^3.2.4"
-  }
+  },
+  "description": "This is a technical test for QA Engineer applicants. The application is a simple book library built with Next.js that allows users to view a list of books, see detailed information about individual books, and add new books to the library.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TwoJPs/2c-qa-engineer-tech-test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/TwoJPs/2c-qa-engineer-tech-test/issues"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "jsdom",
+    "testMatch": [
+      "**/?(*.)+(spec|test).[jt]s?(x)"
+    ],
+    "moduleFileExtensions": [
+      "ts",
+      "tsx",
+      "js",
+      "jsx",
+      "json",
+      "node"
+    ],
+    "transform": {
+      "^.+\\.(ts|tsx)$": "ts-jest"
+    }
+  },
+  "homepage": "https://github.com/TwoJPs/2c-qa-engineer-tech-test#readme"
 }
