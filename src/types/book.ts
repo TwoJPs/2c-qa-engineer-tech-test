@@ -1,6 +1,5 @@
-export type { Book } from '@/lib/books-data';
-
-export interface CreateBookRequest {
+export interface Book {
+  id?: number; // optional (comes from backend)
   title: string;
   author: string;
   genre?: string;
@@ -9,4 +8,4 @@ export interface CreateBookRequest {
   isbn?: string;
   pages?: number;
   rating?: number;
-}
+} 
