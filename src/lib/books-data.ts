@@ -1,17 +1,6 @@
-export interface Book {
-  id: number;
-  title: string;
-  author: string;
-  genre: string;
-  publishedYear: number;
-  description: string;
-  isbn: string;
-  pages: number;
-  rating: number;
-}
+import type { Book, NormalizedCreateBookRequest } from '@/types/book';
 
-// In-memory storage for books (simulates a database)
-export const booksData: Book[] = [
+const seededBooks: Book[] = [
   {
     id: 1,
     title: "The Great Gatsby",
@@ -69,20 +58,34 @@ export const booksData: Book[] = [
   }
 ];
 
-// Helper functions for managing books
-export const addBook = (book: Omit<Book, 'id'>): Book => {
+let booksData: Book[] = cloneBooks(seededBooks);
+
+export const addBook = (book: NormalizedCreateBookRequest): Book => {
   const newBook: Book = {
     ...book,
     id: Math.max(...booksData.map(b => b.id)) + 1
   };
   booksData.push(newBook);
-  return newBook;
+  return cloneBook(newBook);
 };
 
 export const getBooks = (): Book[] => {
-  return booksData;
+  return cloneBooks(booksData);
 };
 
 export const getBookById = (id: number): Book | undefined => {
-  return booksData.find(book => book.id === id);
+  const book = booksData.find((bookEntry) => bookEntry.id === id);
+  return book ? cloneBook(book) : undefined;
 };
+
+export const resetBooksData = () => {
+  booksData = cloneBooks(seededBooks);
+};
+
+function cloneBooks(books: Book[]) {
+  return books.map(cloneBook);
+}
+
+function cloneBook(book: Book): Book {
+  return { ...book };
+}

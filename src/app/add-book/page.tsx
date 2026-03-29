@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { CreateBookRequest } from '@/types/book';
+import { useRouter } from 'next/navigation';
+import type { CreateBookRequest } from '@/types/book';
 
 export default function AddBook() {
   const router = useRouter();
@@ -15,19 +15,39 @@ export default function AddBook() {
     description: '',
     isbn: '',
     pages: 0,
-    rating: 0
+    rating: 0,
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
+  const [createdBookId, setCreatedBookId] = useState<number | null>(null);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  useEffect(() => {
+    if (!createdBookId) {
+      return;
+    }
+
+    const redirectTimeout = window.setTimeout(() => {
+      router.push(`/book/${createdBookId}`);
+    }, 1200);
+
+    return () => {
+      window.clearTimeout(redirectTimeout);
+    };
+  }, [createdBookId, router]);
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+
+    setFormData((prev) => ({
       ...prev,
-      [name]: name === 'publishedYear' || name === 'pages' || name === 'rating' 
-        ? parseInt(value) || 0 
-        : value
+      [name]:
+        name === 'rating'
+          ? parseFloat(value) || 0
+          : name === 'publishedYear' || name === 'pages'
+            ? parseInt(value, 10) || 0
+            : value,
     }));
   };
 
@@ -46,17 +66,12 @@ export default function AddBook() {
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
+        const errorData = (await response.json()) as { error?: string };
         throw new Error(errorData.error || 'Failed to add book');
       }
 
-      const newBook = await response.json();
-      setSuccess(true);
-      
-      // Redirect to the new book's detail page after a short delay
-      setTimeout(() => {
-        router.push(`/book/${newBook.id}`);
-      }, 1500);
+      const newBook = (await response.json()) as { id: number };
+      setCreatedBookId(newBook.id);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
     } finally {
@@ -64,11 +79,22 @@ export default function AddBook() {
     }
   };
 
-  if (success) {
+  if (createdBookId) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="text-green-600 text-6xl mb-4">✅</div>
+        <div className="text-center" role="status">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600">
+            <svg
+              aria-hidden="true"
+              className="h-8 w-8"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Book Added Successfully!</h2>
           <p className="text-gray-600">Redirecting to book details...</p>
         </div>
@@ -79,23 +105,18 @@ export default function AddBook() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Navigation */}
         <div className="mb-8">
-          <Link 
-            href="/"
-            className="text-blue-600 hover:text-blue-800 flex items-center"
-          >
-            ← Back to Library
+          <Link href="/" className="text-blue-600 hover:text-blue-800 flex items-center">
+            Back to Library
           </Link>
         </div>
 
-        {/* Form */}
         <div className="bg-white rounded-lg shadow-lg overflow-hidden">
           <div className="p-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-6">Add New Book</h1>
-            
+
             {error && (
-              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg" role="alert">
                 <p className="text-red-800">{error}</p>
               </div>
             )}
@@ -190,7 +211,7 @@ export default function AddBook() {
                     name="pages"
                     value={formData.pages}
                     onChange={handleInputChange}
-                    min="1"
+                    min="0"
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     placeholder="Number of pages"
                   />

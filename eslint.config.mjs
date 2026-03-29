@@ -15,10 +15,23 @@ const eslintConfig = [
     ignores: [
       "node_modules/**",
       ".next/**",
+      ".features-gen/**",
+      ".features-gen-api/**",
+      "playwright-report/**",
+      "test-results/**",
+      "allure-results/**",
+      "allure-report/**",
+      "reports/**",
       "out/**",
       "build/**",
       "next-env.d.ts",
     ],
+  },
+  {
+    files: ["e2e/**/*.ts"],
+    rules: {
+      "react-hooks/rules-of-hooks": "off",
+    },
   },
 ];
 

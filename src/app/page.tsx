@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Book } from '@/types/book';
+import type { Book } from '@/types/book';
 
 export default function Home() {
   const [books, setBooks] = useState<Book[]>([]);
@@ -10,17 +10,21 @@ export default function Home() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchBooks();
+    void fetchBooks();
   }, []);
 
   const fetchBooks = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/books');
+      setError(null);
+
+      const response = await fetch('/api/books', { cache: 'no-store' });
+
       if (!response.ok) {
         throw new Error('Failed to fetch books');
       }
-      const data = await response.json();
+
+      const data = (await response.json()) as Book[];
       setBooks(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
@@ -32,7 +36,7 @@ export default function Home() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
+        <div className="text-center" role="status">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
           <p className="mt-4 text-gray-600">Loading books...</p>
         </div>
@@ -43,11 +47,13 @@ export default function Home() {
   if (error) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
+        <div className="text-center" role="alert">
           <div className="text-red-600 text-xl mb-4">Error</div>
           <p className="text-gray-600">{error}</p>
-          <button 
-            onClick={fetchBooks}
+          <button
+            onClick={() => {
+              void fetchBooks();
+            }}
             className="mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
           >
             Try Again
@@ -65,7 +71,7 @@ export default function Home() {
             <h1 className="text-3xl font-bold text-gray-900">Book Library</h1>
             <p className="mt-2 text-gray-600">Discover amazing books from various genres</p>
           </div>
-          <Link 
+          <Link
             href="/add-book"
             className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
           >
@@ -75,46 +81,39 @@ export default function Home() {
 
         {books.length === 0 ? (
           <div className="text-center py-12">
-            <div className="text-gray-400 text-6xl mb-4">📚</div>
             <h3 className="text-xl font-medium text-gray-900 mb-2">No books found</h3>
             <p className="text-gray-600">Start by adding your first book!</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {books.map((book) => (
-              <Link 
-                key={book.id} 
+              <Link
+                key={book.id}
                 href={`/book/${book.id}`}
                 className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 overflow-hidden"
               >
                 <div className="p-6">
-                  <div className="flex items-start justify-between mb-3">
-                    <h2 className="text-xl font-semibold text-gray-900 line-clamp-2">
-                      {book.title}
-                    </h2>
-                    <div className="flex items-center text-yellow-500">
+                  <div className="flex items-start justify-between mb-3 gap-3">
+                    <h2 className="text-xl font-semibold text-gray-900 line-clamp-2">{book.title}</h2>
+                    <div className="flex items-center text-yellow-500 shrink-0">
                       <span className="text-sm font-medium">{book.rating}</span>
-                      <span className="ml-1">⭐</span>
+                      <span aria-hidden="true" className="ml-1">
+                        &#9733;
+                      </span>
                     </div>
                   </div>
-                  
+
                   <p className="text-gray-600 font-medium mb-2">by {book.author}</p>
-                  
+
                   <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
-                    <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
-                      {book.genre}
-                    </span>
+                    <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full">{book.genre}</span>
                     <span>{book.publishedYear}</span>
                     <span>{book.pages} pages</span>
                   </div>
-                  
-                  <p className="text-gray-600 text-sm line-clamp-3">
-                    {book.description}
-                  </p>
-                  
-                  <div className="mt-4 text-blue-600 text-sm font-medium">
-                    View details →
-                  </div>
+
+                  <p className="text-gray-600 text-sm line-clamp-3">{book.description}</p>
+
+                  <div className="mt-4 text-blue-600 text-sm font-medium">View details -&gt;</div>
                 </div>
               </Link>
             ))}

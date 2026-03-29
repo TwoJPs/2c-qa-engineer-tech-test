@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getBooks, addBook } from '@/lib/books-data';
+import { validateCreateBookRequest } from '@/lib/book-validation';
 
 export async function GET() {
   // Simulate some API delay
@@ -11,26 +12,16 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    
-    // Validate required fields
-    if (!body.title || !body.author) {
+    const validationResult = validateCreateBookRequest(body);
+
+    if (!validationResult.ok) {
       return NextResponse.json(
-        { error: 'Title and author are required' },
+        { error: validationResult.error },
         { status: 400 }
       );
     }
 
-    // Create new book
-    const newBook = addBook({
-      title: body.title,
-      author: body.author,
-      genre: body.genre || 'Unknown',
-      publishedYear: body.publishedYear || new Date().getFullYear(),
-      description: body.description || 'No description available.',
-      isbn: body.isbn || 'N/A',
-      pages: body.pages || 0,
-      rating: body.rating || 0
-    });
+    const newBook = addBook(validationResult.data);
 
     // Simulate some API delay
     await new Promise(resolve => setTimeout(resolve, 200));
