@@ -1,17 +1,24 @@
 import { defineConfig, devices } from '@playwright/test';
-import { defineBddConfig } from 'playwright-bdd';
+import { defineBddProject } from 'playwright-bdd';
 
-const testDir = defineBddConfig({
+const uiProject = defineBddProject({
+  name: 'ui',
   features: 'e2e/ui/features/**/*.feature',
   steps: ['e2e/ui/steps/*.steps.ts', 'e2e/ui/support/test-fixtures.ts'],
   tags: 'not @api',
+});
+
+const apiProject = defineBddProject({
+  name: 'api',
+  features: 'e2e/api/features/**/*.feature',
+  steps: ['e2e/api/steps/*.steps.ts', 'e2e/api/support/test-fixtures.ts'],
+  tags: '@api',
 });
 
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
-  testDir,
   /* Run tests in files in parallel */
   fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -39,18 +46,26 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
+      ...uiProject,
+      name: 'ui-chromium',
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
-      name: 'firefox',
+      ...uiProject,
+      name: 'ui-firefox',
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
-      name: 'webkit',
+      ...uiProject,
+      name: 'ui-webkit',
       use: { ...devices['Desktop Safari'] },
+    },
+
+    {
+      ...apiProject,
+      name: 'api',
     },
 
     /* Test against mobile viewports. */
@@ -76,8 +91,9 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: 'npm run dev',
+    command: 'npm run build && npm run start -- --hostname 127.0.0.1 --port 3000',
     url: 'http://localhost:3000',
-    reuseExistingServer: true,
+    reuseExistingServer: false,
+    timeout: 180000,
   },
 });

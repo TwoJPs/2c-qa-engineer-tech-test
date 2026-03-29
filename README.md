@@ -12,7 +12,7 @@ This is a technical test for QA Engineer applicants. The application is a simple
 - **Add Book Form**: Allows users to add new books to the library with validation
 
 ### Technical Stack
-- **Frontend**: Next.js 14 with TypeScript and Tailwind CSS
+- **Frontend**: Next.js 15 with TypeScript and Tailwind CSS
 - **Backend**: Next.js API routes (fake backend with in-memory storage)
 - **Testing**: Playwright (E2E) and Vitest (Unit) configured and ready to use
 
@@ -43,8 +43,13 @@ This is a technical test for QA Engineer applicants. The application is a simple
 - `npm run build` - Build for production
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
-- `npm run test` - Run unit tests with Vitest
-- `npm run test:e2e` - Run E2E tests with Playwright
+- `npm run test` - Run unit tests with Vitest in run mode
+- `npm run test:watch` - Run unit tests in watch mode
+- `npm run bddgen` - Generate all BDD specs from the single root Playwright config
+- `npm run test:e2e` - Run all UI and API E2E projects from the single Playwright config and open Allure
+- `npm run test:e2e:ui` - Run only the UI Playwright projects and open Allure
+- `npm run test:e2e:api` - Run API E2E tests with Playwright and open Allure
+- `npm run allure:report` - Generate and open the latest Allure report
 
 ## API Endpoints
 

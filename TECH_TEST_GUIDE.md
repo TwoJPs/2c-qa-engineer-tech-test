@@ -1,157 +1,122 @@
 # QA Engineer Tech Test Guide
 
-## Welcome! 🎉
+## Welcome
 
-Congratulations on being invited to complete our QA Engineer technical test! This guide will help you understand what we're looking for and how to approach the test.
+Congratulations on being invited to complete our QA Engineer technical test. This guide explains what the application does and what a strong submission should cover.
 
 ## What You're Building
 
-You'll be working with a **Book Library Application** - a simple but functional web app built with Next.js that allows users to:
+You will be working with a Book Library Application built with Next.js. The application allows users to:
 
-1. **View a list of books** on the home page
-2. **Click on books** to see detailed information
-3. **Add new books** through a form
+1. View a list of books on the home page.
+2. Open individual books to see full details.
+3. Add new books through a form.
 
 ## Your Mission
 
-Your task is to **create a comprehensive test suite** for this application. We want to see how you approach testing different aspects of a web application.
+Create a thoughtful automated test suite for the application. We want to understand how you approach quality, coverage, readability, and maintainability.
 
 ## What We're Looking For
 
-### 1. **E2E Testing with Playwright** (Primary Focus)
-- Test the complete user journey
-- Cover all main functionality
-- Test error scenarios and edge cases
-- Consider responsive design testing
-- Test form validation and submission
+### 1. E2E testing with Playwright
 
-### 2. **Unit Testing with Vitest**
-- Test individual components
-- Test utility functions
-- Mock API calls appropriately
-- Test error handling
+- Test the main user journeys.
+- Cover edge cases and error handling.
+- Consider responsive behavior.
+- Validate navigation and form submission flows.
 
-### 4. **Test Quality & Organization**
-- Well-structured, readable tests
-- Good test naming conventions
-- Proper use of test hooks (beforeEach, afterEach, etc.)
-- Meaningful assertions
+### 2. Unit testing with Vitest
+
+- Test utility functions and isolated logic.
+- Mock API calls appropriately where needed.
+- Validate error handling and boundary conditions.
+
+### 3. Test quality and organization
+
+- Use clear naming and structure.
+- Keep assertions meaningful and specific.
+- Apply hooks and fixtures thoughtfully.
+- Prefer maintainable abstractions over duplication.
 
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js 18+
 - Git
-- A code editor (VS Code recommended)
+- A code editor such as VS Code
 
-### Setup Instructions
+### Setup
 
-1. **Clone and install dependencies:**
+1. Install dependencies:
+
    ```bash
-   git clone <repository-url>
-   cd qa-engineer-tech-test
    npm install
    ```
 
-2. **Start the development server:**
+2. Start the development server:
+
    ```bash
    npm run dev
    ```
 
-3. **Verify the application works:**
-   - Open http://localhost:3000
-   - You should see a list of books
-   - Try clicking on a book to see details
-   - Try adding a new book
+3. Verify the application manually at [http://localhost:3000](http://localhost:3000).
 
-4. **Run the existing sample tests:**
+4. Run the test suites:
+
    ```bash
-   # Unit tests
    npm run test
-   
-   # E2E tests
    npm run test:e2e
+   npm run test:e2e:ui
+   npm run test:e2e:api
    ```
 
 ## Application Structure
 
-```
+```text
 src/
-├── app/
-│   ├── api/books/          # API endpoints
-│   ├── book/[id]/          # Book detail page
-│   ├── add-book/           # Add book form
-│   └── page.tsx            # Home page
-├── lib/
-│   └── books-data.ts       # Shared data store
-└── types/
-    └── book.ts             # TypeScript types
-
-tests/                      # Playwright E2E tests
+|-- app/
+|   |-- api/books/          # API endpoints
+|   |-- book/[id]/          # Book detail page
+|   |-- add-book/           # Add book form
+|   `-- page.tsx            # Home page
+|-- lib/
+|   `-- books-data.ts       # Shared data store
+`-- types/
+    `-- book.ts             # TypeScript types
 ```
 
 ## API Endpoints
 
 ### GET /api/books
-- Returns all books
-- Response: Array of book objects
+
+- Returns all books.
 
 ### GET /api/books/[id]
-- Returns a specific book by ID
-- Response: Single book object or 404 error
+
+- Returns a specific book by identifier.
+- Returns `404` when the book does not exist.
 
 ### POST /api/books
-- Creates a new book
+
+- Creates a new book.
 - Required fields: `title`, `author`
-- Response: Created book object or validation error
+- Returns validation errors for invalid payloads.
 
 ## Tips for Success
 
-### 1. **Start with E2E Tests**
-- Happy path scenarios
-- Error scenarios
-- Form validation
-- Navigation flows
+- Start with the highest-value user journeys.
+- Make failures easy to diagnose.
+- Test the application from the user's perspective.
+- Keep the suite deterministic and avoid flaky timing assumptions.
 
-### 2. **Write Meaningful Tests**
-- Use descriptive test names
-- Test one thing per test
-- Make assertions specific and meaningful
-- Consider the user's perspective
+## Submission Notes
 
-### 3. **Organize Your Tests**
-- Group related tests using `describe` blocks
-- Use consistent naming conventions
-- Separate concerns (UI, API, etc.)
+- Work in your own private fork if required by the hiring process.
+- Document your approach in a markdown file.
+- Include test reports when useful.
+- Submit your pull request when ready.
 
-### 5. **Think Like a QA Engineer**
-- Consider edge cases
-- Test error scenarios
-- Think about user experience
-- Consider accessibility
+## Good Luck
 
-## Submission Guidelines
-
-1. **Create a new fork** for your work, and add the hiring manager as a collaborator. Please ensure that when you fork the repo that you make your repo **private**.
-3. **Document your approach** in a separate markdown file
-4. **Include test reports** if possible (allure/playwright etc)
-5. **Submit a pull request** with your changes when ready
-
-## What We'll Evaluate
-
-- **Test Coverage**: How thoroughly you test the application
-- **Test Quality**: Well-structured, maintainable tests
-- **Testing Approach**: Understanding of different testing types
-- **Documentation**: Clear explanation of your testing strategy
-
-## Questions?
-
-If you have any questions about the tech test, don't hesitate to reach out to the hiring team. We're here to help!
-
-## Good Luck! 🚀
-
-We're excited to see your testing approach and how you think about quality assurance. Take your time, be thorough, and most importantly - have fun with it!
-
----
-
-**Remember**: This is not just about getting the tests to pass. We want to see your thought process, your approach to testing, and how you think about quality in software development.
+We are excited to see how you think about software quality and test strategy.

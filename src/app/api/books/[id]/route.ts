@@ -1,17 +1,18 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
+import { parseBookId } from '@/lib/book-validation';
 import { getBookById } from '@/lib/books-data';
 
 export async function GET(
-  request: NextRequest,
+  _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const bookId = parseInt(id);
+  const bookId = parseBookId(id);
   
   // Simulate some API delay
   await new Promise(resolve => setTimeout(resolve, 150));
   
-  const book = getBookById(bookId);
+  const book = bookId ? getBookById(bookId) : undefined;
   
   if (!book) {
     return NextResponse.json(

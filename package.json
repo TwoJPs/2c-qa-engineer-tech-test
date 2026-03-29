@@ -6,12 +6,16 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint",
-    "test": "vitest",
-    "bddgen:ui": "bddgen test -c playwright.config.ts",
-    "bddgen:api": "bddgen test -c playwright.api.config.ts",
-    "test:e2e": "npm run bddgen:ui && playwright test",
-    "test:e2e:api": "npm run bddgen:api && playwright test -c playwright.api.config.ts"
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bddgen": "bddgen test -c playwright.config.ts",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:report": "npm run allure:generate && npm run allure:open",
+    "test:e2e": "node scripts/run-playwright-with-allure.mjs all",
+    "test:e2e:ui": "node scripts/run-playwright-with-allure.mjs ui",
+    "test:e2e:api": "node scripts/run-playwright-with-allure.mjs api"
   },
   "dependencies": {
     "next": "15.5.2",

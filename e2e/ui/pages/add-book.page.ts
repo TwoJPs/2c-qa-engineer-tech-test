@@ -33,8 +33,8 @@ export class AddBookPage {
   }
 
   async fillRequiredFields(title: string, author: string) {
-    await this.titleInput.fill(title);
-    await this.authorInput.fill(author);
+    await this.fillTextInput(this.titleInput, title);
+    await this.fillTextInput(this.authorInput, author);
   }
 
   async fillWhitespaceOnlyRequiredFields() {
@@ -45,8 +45,8 @@ export class AddBookPage {
   }
 
   async fillForm(book: BookFormData) {
-    await this.titleInput.fill(book.title);
-    await this.authorInput.fill(book.author);
+    await this.fillTextInput(this.titleInput, book.title);
+    await this.fillTextInput(this.authorInput, book.author);
     await this.genreSelect.selectOption(book.genre);
     await this.publishedYearInput.fill(book.publishedYear);
     await this.pagesInput.fill(book.pages);
@@ -69,5 +69,12 @@ export class AddBookPage {
 
   async expectValidationFocusOnTitle() {
     await expect(this.titleInput).toBeFocused();
+  }
+
+  private async fillTextInput(locator: ReturnType<Page['getByLabel']>, value: string) {
+    await locator.click();
+    await locator.fill('');
+    await locator.pressSequentially(value);
+    await expect(locator).toHaveValue(value);
   }
 }
