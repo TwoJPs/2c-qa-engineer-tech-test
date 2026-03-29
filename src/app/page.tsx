@@ -43,7 +43,7 @@ export default function Home() {
   if (error) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
+        <div className="text-center" role="alert">
           <div className="text-red-600 text-xl mb-4">Error</div>
           <p className="text-gray-600">{error}</p>
           <button 

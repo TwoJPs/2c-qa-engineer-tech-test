@@ -25,8 +25,10 @@ export default function AddBook() {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: name === 'publishedYear' || name === 'pages' || name === 'rating' 
-        ? parseInt(value) || 0 
+      [name]: name === 'rating'
+        ? parseFloat(value) || 0
+        : name === 'publishedYear' || name === 'pages'
+        ? parseInt(value, 10) || 0
         : value
     }));
   };
@@ -67,7 +69,7 @@ export default function AddBook() {
   if (success) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
+        <div className="text-center" role="status">
           <div className="text-green-600 text-6xl mb-4">✅</div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Book Added Successfully!</h2>
           <p className="text-gray-600">Redirecting to book details...</p>
@@ -95,7 +97,7 @@ export default function AddBook() {
             <h1 className="text-3xl font-bold text-gray-900 mb-6">Add New Book</h1>
             
             {error && (
-              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg" role="alert">
                 <p className="text-red-800">{error}</p>
               </div>
             )}

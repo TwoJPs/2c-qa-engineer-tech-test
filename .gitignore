@@ -11,6 +11,9 @@
 /test-results/
 /playwright-report/
 /playwright/.cache/
+/.features-gen/
+/.features-gen-api/
+/allure-results/
 
 # next.js
 /.next/
