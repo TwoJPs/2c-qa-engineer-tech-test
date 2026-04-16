@@ -1,0 +1,10 @@
+{
+  "title": "Playwright Testing Guide",
+  "author": "QA Engineer",
+  "genre": "Science Fiction",
+  "publishedYear": "2025",
+  "pages": "320",
+  "isbn": "978-1234567890",
+  "rating": "4",
+  "description": "A simple test book created by Playwright page objects."
+}
