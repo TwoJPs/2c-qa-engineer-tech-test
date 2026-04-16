@@ -1,0 +1,62 @@
+{
+  "emptyTitle": {
+    "title": "",
+    "author": "QA Engineer",
+    "genre": "Science Fiction",
+    "publishedYear": "2025",
+    "pages": "320",
+    "isbn": "978-1234567890",
+    "rating": "4",
+    "description": "Validation test for missing title."
+  },
+  "emptyAuthor": {
+    "title": "Playwright Testing Guide",
+    "author": "",
+    "genre": "Science Fiction",
+    "publishedYear": "2025",
+    "pages": "320",
+    "isbn": "978-1234567890",
+    "rating": "4",
+    "description": "Validation test for missing author."
+  },
+  "zeroPages": {
+    "title": "Playwright Testing Guide",
+    "author": "QA Engineer",
+    "genre": "Science Fiction",
+    "publishedYear": "2025",
+    "pages": "0",
+    "isbn": "978-1234567890",
+    "rating": "4",
+    "description": "Validation test for pages minimum value."
+  },
+  "futureYear": {
+    "title": "Future Book",
+    "author": "Future Author",
+    "genre": "Science Fiction",
+    "publishedYear": "2027",
+    "pages": "300",
+    "isbn": "978-1234567890",
+    "rating": "4",
+    "description": "Validation test for future published year."
+  },
+  "isbnWithAlphabets": {
+    "title": "ISBN Test Book",
+    "author": "Test Author",
+    "genre": "Fiction",
+    "publishedYear": "2025",
+    "pages": "200",
+    "isbn": "ABC-1234567890",
+    "rating": "3",
+    "description": "Validation test for ISBN with alphabets."
+  },
+  "duplicateIsbn": {
+    "title": "Duplicate ISBN Book",
+    "author": "Duplicate Author",
+    "genre": "Mystery",
+    "publishedYear": "2024",
+    "pages": "250",
+    "isbn": "978-2322345678",
+    "rating": "4",
+    "description": "Test data for duplicate ISBN validation."
+  }
+}
